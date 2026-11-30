@@ -26,6 +26,28 @@
  const expiryText=d=>{const date=d['stream-end-date'];if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';const [y,m,day]=date.split('-').map(Number);const valid=new Date(Date.UTC(y,m-1,day));if(valid.getUTCFullYear()!==y||valid.getUTCMonth()!==m-1||valid.getUTCDate()!==day)return '';return `${y}.${String(m).padStart(2,'0')}.${String(day).padStart(2,'0')}まで可能`;};
  const syncPeriod=prefix=>{const check=$(prefix+'-stream-period-enabled'),date=$(prefix+'-stream-end-date');if(check&&date){date.disabled=!check.checked;if(!check.checked)date.value='';}};
  const periodValue=prefix=>$(prefix+'-stream-period-enabled')?.checked?value(prefix,'stream-end-date'):'';
+ const personalRows=d=>Array.isArray(d['individual-talents'])?d['individual-talents']:[];
+ let talentMembers=null;
+ const personalControls=new Map();
+ function permissionControls(host,initial={}){
+  host.replaceChildren();host.className='stream-period-field personal-permission-field';
+  const toggle=(name,on)=>{const l=text(host,'label','');l.className='stream-period-check';const c=text(l,'input','');c.type='checkbox';c.checked=on;text(l,'span',name);return c;};
+  const individual=toggle('個人許諾',Boolean(initial['individual-permission']));
+  const members=text(host,'div','');
+  const expiry=toggle('配信期限有',Boolean(initial['stream-end-date']||initial['individual-expiry']));
+  const common=text(host,'input','');common.type='date';common.value=initial['stream-end-date']||'';common.setAttribute('aria-label','配信期限日付');
+  const rows=text(host,'div','');const selected=new Map(personalRows(initial).map(m=>[String(m.id),{...m}]));
+  const choices=new Map((talentMembers||[]).map(m=>[String(m.discord_id),{id:String(m.discord_id),name:m.display_name}]));
+  for(const m of selected.values())if(!choices.has(String(m.id)))choices.set(String(m.id),m);
+  if(talentMembers===null)text(members,'p','タレント一覧の取得に失敗しました。個人許諾の変更はできません。');
+  else if(!choices.size)text(members,'p','登録済みタレントがいません。');
+  function refresh(){members.hidden=!individual.checked;common.hidden=individual.checked||!expiry.checked;common.disabled=common.hidden;common.required=!common.hidden;rows.hidden=!individual.checked||!expiry.checked;rows.replaceChildren();if(!rows.hidden)for(const m of selected.values()){const l=text(rows,'label',m.name+'　配信期限日付');const date=text(l,'input','');date.type='date';date.value=m.date||'';date.required=true;date.addEventListener('input',()=>m.date=date.value);}}
+  for(const m of choices.values()){const l=text(members,'label','');l.className='stream-period-check';const c=text(l,'input','');c.type='checkbox';c.checked=selected.has(m.id);c.disabled=talentMembers===null;text(l,'span',m.name);c.addEventListener('change',()=>{if(c.checked)selected.set(m.id,{...m,date:''});else selected.delete(m.id);refresh();});}
+  individual.disabled=talentMembers===null;individual.addEventListener('change',refresh);expiry.addEventListener('change',refresh);refresh();
+  return d=>{if(individual.checked&&!selected.size)throw Error('許諾済みタレントを選択してください。');d['individual-permission']=individual.checked;d['individual-expiry']=individual.checked&&expiry.checked;d['individual-talents']=individual.checked?[...selected.values()].map(m=>({id:m.id,name:m.name,date:expiry.checked?m.date||'':''})):[];d['stream-end-date']=!individual.checked&&expiry.checked?common.value:'';};
+ }
+ function setupPersonal(prefix,d={}){const host=$(prefix+'-personal-permission');if(host)personalControls.set(prefix,permissionControls(host,d));}
+ function showPersonal(parent,d){if(!d['individual-permission'])return;text(parent,'p','個人許諾：'+personalRows(d).map(m=>m.name).join('、'));if(d['individual-expiry'])for(const m of personalRows(d))text(parent,'p',m.name+'　配信期限：'+(m.date||'未設定'));}
  const detailFields=[['登録対象','entryType'],['ゲームタイトル','title'],['メーカー','maker'],['カテゴリ','category'],['ゲームストアURL','store-url'],['ゲーム公式サイト','official-url'],['必須記載事項','required-text'],['推奨記載事項','recommended-text'],['特記事項','coverage-notes'],['配信期限','stream-end-date'],['スパチャ・スパステ','superchat'],['収益化','monetize'],['許諾の根拠','source'],['参照URL','source-url']];
  const urlLink=(container,label,v)=>{try{const u=new URL(v);if(!['http:','https:'].includes(u.protocol))return;const a=text(container,'a',label+'を開く');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{}};
  const button=(parent,label,fn)=>{const b=text(parent,'button',label);b.type='button';b.addEventListener('click',fn);return b};
@@ -92,7 +114,7 @@
   for(const [id,val] of [['review-id',record.id],['status',record.status],['review-applicant',applicantName(record)],['review-created-at',d.createdAt||record.created_at],['review-stream-date',d['stream-date']||''],['review-request-note',d['request-note']||'']])if($(id))$(id).value=val;
   window.workspaceRegistry.refresh();
   if($('review-stream-period-enabled'))$('review-stream-period-enabled').checked=Boolean(d['stream-end-date']);syncPeriod('review');
-  toggleScope('review');$('review-form')?.scrollIntoView({behavior:'smooth'});
+  setupPersonal('review',d);toggleScope('review');$('review-form')?.scrollIntoView({behavior:'smooth'});
  }
  function toggleScope(prefix){
   const maker=value(prefix,'entryType')==='maker';
@@ -121,7 +143,7 @@
   return `許諾状況：${record.status}　｜　スパチャ・スパステ：${superchat}　｜　収益化：${monetize}`;
  }
  function card(parent,record){
-  const card=text(parent,'article','');card.className='permission-entry';const heading=text(card,'h3','');heading.className='game-title-heading';text(heading,'span',title(record));if(page==='approved'&&expiryText(record.details)){const badge=text(heading,'span',expiryText(record.details));badge.className='stream-period-badge';}text(card,'p',statusSummary(record));
+  const card=text(parent,'article','');card.className='permission-entry';const heading=text(card,'h3','');heading.className='game-title-heading';const titleNode=text(heading,'span',title(record));if(page==='approved'&&record.details['individual-permission']){titleNode.className='individual-permission-title';text(heading,'span','許諾済：【'+personalRows(record.details).map(m=>m.name).join('、')+'】');}else if(page==='approved'&&expiryText(record.details)){const badge=text(heading,'span',expiryText(record.details));badge.className='stream-period-badge';}text(card,'p',statusSummary(record));
   if(page==='pending'){
    text(card,'p','申請者：'+(applicantName(record)));
    text(card,'p','備考：'+(record.details['request-note']||'なし'));
@@ -133,7 +155,7 @@
   button(actions,'詳細',()=>{detail.hidden=!detail.hidden;if(detail.hidden)return;detail.replaceChildren();
    for(const [label,key] of detailFields){const v=record.details[key];if(!v)continue;
     if(key==='stream-end-date')text(detail,'p',label+'：'+expiryText(record.details));else if(key==='entryType')text(detail,'p',label+'：'+(v==='maker'?'メーカー全タイトル':'個別ゲーム'));else if(label.includes('URL'))urlLink(detail,label,v);else text(detail,'p',label+'：'+v)}
-   if(isOperator)button(detail,'編集',()=>editApproved(record,detail));
+   showPersonal(detail,record.details);if(isOperator)button(detail,'編集',()=>editApproved(record,detail));
   });
   const fav=button(actions,favoriteKeys.has(record.id)?'お気に入り解除':'お気に入り登録',async()=>{
    const on=favoriteKeys.has(record.id);
@@ -163,7 +185,9 @@
    select.value=current||options[0];
    return select;
   };
+  let savePersonal;
   for(const field of orderedFields){
+   if(field==='stream-end-date'){savePersonal=permissionControls(text(form,'div',''),record.details);continue;}
    if(field==='entryType'){makeSelect(field,[{value:'game',label:'個別ゲーム'},{value:'maker',label:'メーカー全タイトル'}]);continue;}
    if(choices[field]){makeSelect(field,choices[field]);continue;}
    const label=text(form,'label',labels[field]);
@@ -203,7 +227,7 @@
   const getNotification=await notificationControls(form);
   const submit=text(form,'button','保存');submit.type='submit';
   form.addEventListener('submit',async e=>{e.preventDefault();const d={...record.details};for(const input of form.querySelectorAll('[data-field]'))d[input.dataset.field]=input.value.trim();if(d.entryType==='maker'){d.title='';d.category='';d['store-url']='';}else{d.scopeType='';d.scopeName='';}if(!d.maker&&d.entryType==='maker')return notice('メーカー名が必要です。',true);
-   try{const selected=getNotification();await persist(record,d,status.value);notice('保存しました。');try{await sendPermissionNotification(record.id,selected);if(selected)notice('保存してDiscordへ通知しました。')}catch(e){notice('保存しましたが通知に失敗しました：'+e.message,true)}}catch(err){notice('保存失敗：'+err.message,true)}});
+   try{savePersonal(d);const selected=getNotification();await persist(record,d,status.value);notice('保存しました。');try{await sendPermissionNotification(record.id,selected);if(selected)notice('保存してDiscordへ通知しました。')}catch(e){notice('保存しましたが通知に失敗しました：'+e.message,true)}}catch(err){notice('保存失敗：'+err.message,true)}});
  }
  function render(){
   if(page==='pending'){
@@ -231,17 +255,19 @@
   if(page==='pending'){
    const tabs=[ $('tab-pending'),$('tab-add') ],panels=[ $('pending-panel'),$('direct-add-section') ];
    tabs.forEach((tab,i)=>tab?.addEventListener('click',()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));panels[j].hidden=i!==j})}));
+   try{talentMembers=(await notificationMembers()).filter(m=>m.role==='talent'&&m.enabled!==false);}catch(e){console.warn(e);}
+   for(const prefix of ['review','direct']){setupPersonal(prefix);const form=$(prefix==='review'?'review-form':'direct-add-form');form?.addEventListener('reset',()=>queueMicrotask(()=>setupPersonal(prefix)));}
    const reviewNotify=await notificationControls($('review-form'));
    $('review-form')?.addEventListener('submit',async e=>{e.preventDefault();const record=records.find(r=>r.id===$('review-id').value);if(!record)return notice('編集する案件を選択してください。',true);
     const d={...record.details};for(const field of fields)d[field]=field==='stream-end-date'?periodValue('review'):value('review',field);if(d.entryType==='maker'){d.title='';d.category='';d['store-url']='';d.scopeType='';d.scopeName='';}if(d.entryType==='maker'&&!d.maker)return notice('メーカー名が必要です。',true);
-    try{const selected=reviewNotify();await persist(record,d,$('status').value);$('review-form').reset();$('review-id').value='';toggleScope('review');syncPeriod('review');window.scrollTo({top:0,behavior:'smooth'});notice('保存しました。');try{await sendPermissionNotification(record.id,selected);if(selected)notice('保存してDiscordへ通知しました。')}catch(e){notice('保存しましたがDiscord通知に失敗しました：'+e.message,true)}}catch(err){notice('保存失敗：'+err.message,true)}
+    try{personalControls.get('review')(d);const selected=reviewNotify();await persist(record,d,$('status').value);$('review-form').reset();$('review-id').value='';toggleScope('review');syncPeriod('review');window.scrollTo({top:0,behavior:'smooth'});notice('保存しました。');try{await sendPermissionNotification(record.id,selected);if(selected)notice('保存してDiscordへ通知しました。')}catch(e){notice('保存しましたがDiscord通知に失敗しました：'+e.message,true)}}catch(err){notice('保存失敗：'+err.message,true)}
    });
    $('direct-add-form')?.addEventListener('submit',async e=>{e.preventDefault();const d={};for(const field of fields)d[field]=field==='stream-end-date'?periodValue('direct'):value('direct',field);
     if(d.entryType==='maker'){d.title='';d.category='';d['store-url']='';d.scopeType='';d.scopeName='';}if(d.entryType==='maker'?!d.maker:!d.title&&!d.maker)return notice('ゲーム名またはメーカー名を入力してください。',true);
     d.registrationType='direct';d.createdAt=new Date().toISOString();d.applicantId=uid;d.applicantName='運営による直接登録';
-    try{await persist(null,d,value('direct','status')||'未確認');$('direct-add-form').reset();toggleScope('direct');syncPeriod('direct');window.scrollTo({top:0,behavior:'smooth'});notice('保存しました。')}catch(err){notice('登録失敗：'+err.message,true)}
+    try{personalControls.get('direct')(d);await persist(null,d,value('direct','status')||'未確認');$('direct-add-form').reset();toggleScope('direct');syncPeriod('direct');window.scrollTo({top:0,behavior:'smooth'});notice('保存しました。')}catch(err){notice('登録失敗：'+err.message,true)}
    });
-  }else{for(const id of ['search','category-filter','favorites-only'])$(id)?.addEventListener('input',render)}
+  }else{if(isOperator)try{talentMembers=(await notificationMembers()).filter(m=>m.role==='talent'&&m.enabled!==false);}catch(e){console.warn(e);}for(const id of ['search','category-filter','favorites-only'])$(id)?.addEventListener('input',render)}
   try{await window.workspaceRegistry.load();for(const prefix of ['review','direct'])for(const kind of ['maker','category'])window.workspaceRegistry.chooser(prefix,kind);await loadApplicantNames();await load()}catch(err){notice('データ取得失敗：'+err.message,true)}
  }
  init();
