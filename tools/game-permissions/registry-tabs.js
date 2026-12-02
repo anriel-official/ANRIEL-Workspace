@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const tabs = [document.getElementById('registry-tab-maker'), document.getElementById('registry-tab-category')];
-  const panels = [document.getElementById('registry-panel-maker'), document.getElementById('registry-panel-category')];
+  const tabs = [...document.querySelectorAll('.registry-tabs [role=tab]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   function activate(index, focus = false) {
     tabs.forEach((tab, i) => {
       const selected = i === index;

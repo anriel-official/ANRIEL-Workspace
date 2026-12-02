@@ -55,6 +55,7 @@
   document.body.hidden=false;
   if (document.body.dataset.page !== 'mypage') {
    const page=document.body.dataset.page;
+   if(['approved','registry'].includes(page)){const rulesScript=document.createElement('script');rulesScript.src='workspace-rules.js?v=1';document.body.appendChild(rulesScript);}
    if(['pending','approved','registry'].includes(page)){
     const registryScript=document.createElement('script');registryScript.src='workspace-registry-cloud.js';
     registryScript.onload=()=>{const script=document.createElement('script');script.src=page==='registry'?'workspace-registry-admin.js':'workspace-game-cloud.js?v=20261202-clean-text';document.body.appendChild(script);};

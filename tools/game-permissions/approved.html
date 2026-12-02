@@ -7,11 +7,17 @@
     <link rel="stylesheet" href="../../css/style.css?v=20261202-black-border">
     <link rel="stylesheet" href="game-pages.css?v=20261202-black-border">
     
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script><script src="supabase-config.js" defer></script><script src="workspace-discord-auth.js?v=20261202-clean-text" defer></script><script src="../../js/workspace-account.js" defer></script></head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script><script src="supabase-config.js" defer></script><script src="workspace-discord-auth.js?v=20261202-rules" defer></script><script src="../../js/workspace-account.js" defer></script><link rel="stylesheet" href="workspace-rules.css?v=1"></head>
 <body data-page="approved">
     <header class="workspace-unified-header"><a class="workspace-header-brand" href="../../index.html">ANRIEL Workspace</a><a class="workspace-header-tool" href="index.html">ゲーム管理ページ</a></header>
     <main>
         <h1>許諾済みゲーム一覧</h1>
+        <div class="permission-actions"><button type="button" id="rules-open">ゲーム配信ルール</button></div>
+        <dialog id="rules-dialog" class="workspace-rules-dialog" aria-labelledby="rules-dialog-title">
+            <h2 id="rules-dialog-title">ゲーム配信ルール</h2>
+            <div id="rules-view" class="workspace-rules-text" role="status"></div>
+            <form method="dialog" class="permission-actions"><button>閉じる</button></form>
+        </dialog>
         <div class="permission-actions"><input id="search" type="search" placeholder="ゲーム名・メーカー名で検索" aria-label="ゲーム検索"><select id="category-filter" aria-label="カテゴリ検索"><option value="">すべてのカテゴリ</option></select><label class="favorite-filter"><input id="favorites-only" type="checkbox"> お気に入りのみ</label></div><details class="maker-list-section"><summary>メーカー単位許諾済み一覧</summary><div id="maker-game-list" class="permission-list"></div></details><section class="individual-list-section"><h2>個別ゲームの許諾</h2><div id="game-list" class="permission-list"></div></section>
     </main>
 </body>

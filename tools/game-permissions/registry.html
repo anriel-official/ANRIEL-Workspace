@@ -7,15 +7,16 @@
     <link rel="stylesheet" href="../../css/style.css?v=20261202-black-border">
     <link rel="stylesheet" href="game-pages.css?v=20261202-black-border">
     
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script><script src="supabase-config.js" defer></script><script src="workspace-discord-auth.js?v=20261202-clean-text" defer></script><script src="../../js/workspace-account.js?v=20261117-header2" defer></script></head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script><script src="supabase-config.js" defer></script><script src="workspace-discord-auth.js?v=20261202-rules" defer></script><script src="../../js/workspace-account.js?v=20261117-header2" defer></script><link rel="stylesheet" href="workspace-rules.css?v=1"></head>
 <body data-page="registry">
     <header class="workspace-unified-header"><a class="workspace-header-brand" href="../../index.html">ANRIEL Workspace</a><a class="workspace-header-tool" href="index.html">ゲーム管理ページ</a></header>
     <main>
         <h1>管理編集</h1>
-        <p>登録メーカー・登録カテゴリを追加、編集、削除</p>
+        <p>登録メーカー・登録カテゴリの追加、編集、削除、ゲーム配信ルールの編集</p>
         <div class="registry-tabs" role="tablist" aria-label="管理編集の切り替え">
             <button type="button" role="tab" id="registry-tab-maker" aria-controls="registry-panel-maker" aria-selected="true" tabindex="0">登録メーカー</button>
             <button type="button" role="tab" id="registry-tab-category" aria-controls="registry-panel-category" aria-selected="false" tabindex="-1">登録カテゴリー</button>
+            <button type="button" role="tab" id="registry-tab-rules" aria-controls="registry-panel-rules" aria-selected="false" tabindex="-1">ゲーム配信ルール</button>
         </div>
         <div class="registry-panels">
             <section class="permission-card" id="registry-panel-maker" role="tabpanel" aria-labelledby="registry-tab-maker">
@@ -34,8 +35,22 @@
                 </form>
                 <ul id="category-registry-list" class="registry-list"></ul>
             </section>
+            <section class="permission-card" id="registry-panel-rules" role="tabpanel" aria-labelledby="registry-tab-rules" hidden>
+                <h2>ゲーム配信ルール</h2>
+                <div class="permission-actions" id="rules-toolbar">
+                    <button type="button" data-format="bold">太字</button>
+                    <button type="button" data-format="foreColor" data-value="#c00000">赤文字</button>
+                    <button type="button" data-format="foreColor" data-value="#000000">黒文字</button>
+                    <button type="button" data-format="underline">下線</button>
+                    <button type="button" data-format="removeFormat">書式解除</button>
+                </div>
+                <div id="rules-editor" class="workspace-rules-text workspace-rules-editor" contenteditable="false" role="textbox" aria-multiline="true" aria-label="ゲーム配信ルール本文"></div>
+                <div class="permission-actions"><button type="button" id="rules-preview" disabled>プレビュー</button><button type="button" id="rules-save" disabled>保存</button></div>
+                <p id="rules-status" role="status"></p>
+                <dialog id="rules-dialog" class="workspace-rules-dialog" aria-labelledby="rules-dialog-title"><h2 id="rules-dialog-title">ゲーム配信ルール</h2><div id="rules-view" class="workspace-rules-text"></div><form method="dialog" class="permission-actions"><button>閉じる</button></form></dialog>
+            </section>
         </div>
     </main>
-    <script src="registry-tabs.js" defer></script>
+    <script src="registry-tabs.js?v=20261202-rules" defer></script>
 </body>
 </html>
