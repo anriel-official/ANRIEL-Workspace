@@ -56,7 +56,7 @@
   if(error)throw error;records=data||[];
   const {data:f,error:fe}=await client.from('workspace_game_favorites').select('game_key').eq('auth_user_id',uid);
   if(!fe)favoriteKeys=new Set((f||[]).map(x=>x.game_key));
-  render();notice('Supabaseと同期しました。');
+  render();if(page!=='approved')notice('Supabaseと同期しました。');
  }
  async function persist(record,details,status){
   if(!isOperator)return;
@@ -257,13 +257,30 @@
    if($('pending-count'))$('pending-count').textContent=items.length+'件';if($('pending-tab-count'))$('pending-tab-count').textContent=items.length;
   }else{
    const list=$('game-list'),maker=$('maker-game-list');list.replaceChildren();maker.replaceChildren();
-   const q=($('search')?.value||'').toLowerCase(),cat=$('category-filter')?.value||'',only=$('favorites-only')?.checked;
-   const cats=[...new Set(records.map(r=>r.details.category).filter(Boolean))].sort();const select=$('category-filter');if(select){const selected=select.value;select.replaceChildren();const all=text(select,'option','すべてのカテゴリ');all.value='';for(const c of cats){const o=text(select,'option',c);o.value=c}select.value=selected}
-   for(const r of records.filter(r=>!pendingStatuses.includes(r.status))){const d=r.details;
-    if(q&&!`${title(r)} ${d.maker||''}`.toLowerCase().includes(q))continue;
-    if(cat&&d.category!==cat)continue;if(only&&!favoriteKeys.has(r.id))continue;
-    card(d.entryType==='maker'?maker:list,r);
+   const q=($('search')?.value||'').toLowerCase(),only=$('favorites-only')?.checked;
+   const collator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
+   const orderKey=value=>{const v=String(value||'').normalize('NFKC').trim();return /^[0-9]/.test(v)?0:/^[a-z]/i.test(v)?1:2;};
+   const compare=(a,b)=>orderKey(a)-orderKey(b)||collator.compare(a,b);
+   const category=r=>String(r.details.category||'').trim();
+   const approved=records.filter(r=>!pendingStatuses.includes(r.status));
+   const games=approved.filter(r=>r.details.entryType!=='maker');
+   const cats=[...new Set(games.map(category))].sort((a,b)=>a===b?0:!a?1:!b?-1:compare(a,b));
+   const select=$('category-filter');let cat=select?.value||'';
+   if(select){select.replaceChildren();text(select,'option','すべてのカテゴリ').value='';for(const c of cats){text(select,'option',c||'未分類').value='category:'+c;}select.value=cat;if(select.selectedIndex<0){select.value='';cat='';}}
+   const matches=r=>(!q||`${title(r)} ${r.details.maker||''}`.toLowerCase().includes(q))&&(!only||favoriteKeys.has(r.id));
+   const sorted=items=>items.sort((a,b)=>compare(title(a),title(b))||String(a.id).localeCompare(String(b.id)));
+   for(const r of sorted(approved.filter(r=>r.details.entryType==='maker'&&matches(r)&&!cat)))card(maker,r);
+   if(!maker.children.length)text(maker,'p','該当するメーカーはありません。');
+   for(const c of cats){
+    if(cat&&cat!=='category:'+c)continue;
+    const items=sorted(games.filter(r=>category(r)===c&&matches(r)));
+    if(!items.length)continue;
+    const section=text(list,'section','');section.className='game-category-section';
+    const heading=text(section,'h3',c||'未分類');heading.style.margin='12px 0';
+    const entries=text(section,'div','');entries.className='permission-list';entries.style.margin='0 0 12px';
+    for(const r of items)card(entries,r);
    }
+   if(!list.children.length)text(list,'p','該当するゲームはありません。');
   }
  }
  async function init(){
