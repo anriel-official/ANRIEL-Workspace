@@ -4,7 +4,7 @@
  const page=document.body.dataset.page;
  const $=id=>document.getElementById(id);
  const operators=['engineer','admin','staff'];
- const fields=['entryType','title','maker','category','store-url','official-url','coverage-notes','stream-end-date','required-text','recommended-text','superchat','monetize','source','source-url'];
+ const fields=['entryType','title','maker','category','store-url','official-url','coverage-notes','stream-end-date','required-text','recommended-text','superchat','monetize','source-url'];
  const pendingStatuses=['未確認','確認中','申請中'];
  let records=[],isOperator=false,uid='',favoriteKeys=new Set(),applicantNames=new Map();
  const applicantName=record=>{
@@ -22,7 +22,7 @@
  const text=(node,tag,value)=>{const e=document.createElement(tag);e.textContent=value??'';node.append(e);return e};
  const notice=(message,error=false)=>{let e=$('workspace-sync-status');if(!e){e=document.createElement('p');e.id='workspace-sync-status';document.querySelector('main').prepend(e)}e.textContent=message;e.style.color=error?'#b45309':''};
  const title=r=>r.details.entryType==='maker'?`【${r.details.maker||'メーカー未設定'}】${'全タイトル'}`:r.details.title||'タイトル未設定';
- const value=(prefix,field)=>$(prefix==='review'&&['required-text','recommended-text','superchat','status','monetize','source','source-url'].includes(field)?field:prefix+'-'+(field==='entryType'?'entry-type':field))?.value?.trim()||'';
+ const value=(prefix,field)=>$(prefix==='review'&&['required-text','recommended-text','superchat','status','monetize','source-url'].includes(field)?field:prefix+'-'+(field==='entryType'?'entry-type':field))?.value?.trim()||'';
  const expiryText=d=>{const date=d['stream-end-date'];if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';const [y,m,day]=date.split('-').map(Number);const valid=new Date(Date.UTC(y,m-1,day));if(valid.getUTCFullYear()!==y||valid.getUTCMonth()!==m-1||valid.getUTCDate()!==day)return '';return `${y}.${String(m).padStart(2,'0')}.${String(day).padStart(2,'0')}まで可能`;};
  const syncPeriod=prefix=>{const check=$(prefix+'-stream-period-enabled'),date=$(prefix+'-stream-end-date');if(check&&date){date.disabled=!check.checked;if(!check.checked)date.value='';}};
  const periodValue=prefix=>$(prefix+'-stream-period-enabled')?.checked?value(prefix,'stream-end-date'):'';
@@ -48,7 +48,7 @@
  }
  function setupPersonal(prefix,d={}){const host=$(prefix+'-personal-permission');if(host)personalControls.set(prefix,permissionControls(host,d));}
  function showPersonal(parent,d){if(!d['individual-permission'])return;text(parent,'p','個人許諾：'+personalRows(d).map(m=>m.name).join('、'));if(d['individual-expiry'])for(const m of personalRows(d))text(parent,'p',m.name+'　配信期限：'+(m.date||'未設定'));}
- const detailFields=[['登録対象','entryType'],['ゲームタイトル','title'],['メーカー','maker'],['カテゴリ','category'],['ゲームストアURL','store-url'],['ゲーム公式サイト','official-url'],['必須記載事項','required-text'],['推奨記載事項','recommended-text'],['特記事項','coverage-notes'],['配信期限','stream-end-date'],['スパチャ・スパステ','superchat'],['収益化','monetize'],['許諾の根拠','source'],['参照URL','source-url']];
+ const detailFields=[['登録対象','entryType'],['ゲームタイトル','title'],['メーカー','maker'],['カテゴリ','category'],['ゲームストアURL','store-url'],['ゲーム公式サイト','official-url'],['必須記載事項','required-text'],['推奨記載事項','recommended-text'],['特記事項','coverage-notes'],['配信期限','stream-end-date'],['スパチャ・スパステ','superchat'],['収益化','monetize'],['公式ガイドラインURL','source-url']];
  const urlLink=(container,label,v)=>{try{const u=new URL(v);if(!['http:','https:'].includes(u.protocol))return;const a=text(container,'a',label+'を開く');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{}};
  const button=(parent,label,fn)=>{const b=text(parent,'button',label);b.type='button';b.addEventListener('click',fn);return b};
  async function load(){
@@ -110,7 +110,7 @@
  }
  function populate(record){
   const d=record.details;
-  for(const field of fields){const id=['required-text','recommended-text','superchat','monetize','source','source-url'].includes(field)?field:'review-'+(field==='entryType'?'entry-type':field);if($(id))$(id).value=d[field]||''}
+  for(const field of fields){const id=['required-text','recommended-text','superchat','monetize','source-url'].includes(field)?field:'review-'+(field==='entryType'?'entry-type':field);if($(id))$(id).value=d[field]||''}
   for(const [id,val] of [['review-id',record.id],['status',record.status],['review-applicant',applicantName(record)],['review-created-at',d.createdAt||record.created_at],['review-stream-date',d['stream-date']||''],['review-request-note',d['request-note']||'']])if($(id))$(id).value=val;
   window.workspaceRegistry.refresh();
   if($('review-stream-period-enabled'))$('review-stream-period-enabled').checked=Boolean(d['stream-end-date']);syncPeriod('review');
@@ -189,12 +189,11 @@
   // Repeated clicks must not append duplicate edit forms.
   if(container.querySelector('form.permission-form'))return;
   const form=text(container,'form','');form.className='permission-form';
-  const labels={entryType:'登録対象',title:'ゲームタイトル',maker:'メーカー',category:'カテゴリ','store-url':'ゲームストアURL','official-url':'ゲーム公式サイト','coverage-notes':'特記事項','stream-end-date':'配信期限','required-text':'必須記載事項','recommended-text':'推奨記載事項',superchat:'スパチャ・スパステ',monetize:'収益化',source:'許諾根拠','source-url':'参照URL'};
-  const orderedFields=['entryType','title','maker','category','store-url','official-url','required-text','recommended-text','coverage-notes','stream-end-date','superchat','monetize','source','source-url'];
+  const labels={entryType:'登録対象',title:'ゲームタイトル',maker:'メーカー',category:'カテゴリ','store-url':'ゲームストアURL','official-url':'ゲーム公式サイト','coverage-notes':'特記事項','stream-end-date':'配信期限','required-text':'必須記載事項','recommended-text':'推奨記載事項',superchat:'スパチャ・スパステ',monetize:'収益化','source-url':'公式ガイドラインURL'};
+  const orderedFields=['entryType','title','maker','category','store-url','official-url','required-text','recommended-text','coverage-notes','stream-end-date','superchat','monetize','source-url'];
   const choices={
    superchat:['未確認','OK','NG'],
-   monetize:['未確認','可能','条件付き','不可'],
-   source:['未確認','公式ガイドライン','個別許諾']
+   monetize:['未確認','可能','条件付き','不可']
   };
   const makeSelect=(field,options)=>{
    const label=text(form,'label',labels[field]);
@@ -214,6 +213,7 @@
    const label=text(form,'label',labels[field]);
    const input=text(label,['coverage-notes','required-text','recommended-text'].includes(field)?'textarea':'input','');
    input.dataset.field=field;input.value=record.details[field]||'';
+   if(['store-url','official-url','source-url'].includes(field))input.type='url';
    if(field==='stream-end-date'){
     input.type='date';
     const periodLabel=document.createElement('label');periodLabel.className='stream-period-check';

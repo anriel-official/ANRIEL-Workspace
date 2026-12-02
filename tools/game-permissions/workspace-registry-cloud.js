@@ -63,7 +63,10 @@
   });
   custom.addEventListener('input',()=>{draft=custom.value;input.value=normalize(draft);input.dispatchEvent(new Event('change',{bubbles:true}));});
   input.addEventListener('registry-refresh',draw);
-  input.closest('form')?.addEventListener('reset',()=>setTimeout(draw,0));
+  input.closest('form')?.addEventListener('reset',event=>queueMicrotask(()=>{
+   if(event.defaultPrevented)return;
+   input.value='';draw();
+  }));
   draw();return draw;
  }
  function chooser(prefix,kind){
@@ -73,6 +76,6 @@
   return createSelect(input,kind);
  }
  function refresh(){for(const prefix of ['review','direct'])for(const kind of kinds)document.getElementById(prefix+'-'+kind)?.dispatchEvent(new Event('registry-refresh'));}
- async function saveChoices(details){for(const kind of kinds)await ensure(kind,details[kind]);refresh();}
+ async function saveChoices(details){for(const kind of kinds)await ensure(kind,details[kind]);}
  window.workspaceRegistry={load,ensure,rename,remove,chooser,createSelect,refresh,saveChoices,entries:()=>entries};
 })();
