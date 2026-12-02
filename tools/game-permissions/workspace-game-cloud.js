@@ -255,7 +255,7 @@
   if(page==='pending'){
    const tabs=[ $('tab-pending'),$('tab-add') ],panels=[ $('pending-panel'),$('direct-add-section') ];
    tabs.forEach((tab,i)=>tab?.addEventListener('click',()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));panels[j].hidden=i!==j})}));
-   try{talentMembers=(await notificationMembers()).filter(m=>m.role==='talent'&&m.enabled!==false);}catch(e){console.warn(e);}
+   try{talentMembers=(await notificationMembers()).filter(m=>(Array.isArray(m.roles)?m.roles:[m.role]).includes('talent')&&m.enabled!==false);}catch(e){console.warn(e);}
    for(const prefix of ['review','direct']){setupPersonal(prefix);const form=$(prefix==='review'?'review-form':'direct-add-form');form?.addEventListener('reset',()=>queueMicrotask(()=>setupPersonal(prefix)));}
    const reviewNotify=await notificationControls($('review-form'));
    $('review-form')?.addEventListener('submit',async e=>{e.preventDefault();const record=records.find(r=>r.id===$('review-id').value);if(!record)return notice('編集する案件を選択してください。',true);
@@ -267,7 +267,7 @@
     d.registrationType='direct';d.createdAt=new Date().toISOString();d.applicantId=uid;d.applicantName='運営による直接登録';
     try{personalControls.get('direct')(d);await persist(null,d,value('direct','status')||'未確認');$('direct-add-form').reset();toggleScope('direct');syncPeriod('direct');window.scrollTo({top:0,behavior:'smooth'});notice('保存しました。')}catch(err){notice('登録失敗：'+err.message,true)}
    });
-  }else{if(isOperator)try{talentMembers=(await notificationMembers()).filter(m=>m.role==='talent'&&m.enabled!==false);}catch(e){console.warn(e);}for(const id of ['search','category-filter','favorites-only'])$(id)?.addEventListener('input',render)}
+  }else{if(isOperator)try{talentMembers=(await notificationMembers()).filter(m=>(Array.isArray(m.roles)?m.roles:[m.role]).includes('talent')&&m.enabled!==false);}catch(e){console.warn(e);}for(const id of ['search','category-filter','favorites-only'])$(id)?.addEventListener('input',render)}
   try{await window.workspaceRegistry.load();for(const prefix of ['review','direct'])for(const kind of ['maker','category'])window.workspaceRegistry.chooser(prefix,kind);await loadApplicantNames();await load()}catch(err){notice('データ取得失敗：'+err.message,true)}
  }
  init();

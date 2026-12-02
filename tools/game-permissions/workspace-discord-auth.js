@@ -15,10 +15,11 @@
   // Verify the Discord identity on the server and link only this authenticated user.
   const {error:linkError}=await client.rpc('workspace_link_my_discord_member');
   if(linkError)return {error:'メンバー認証の紐付けに失敗しました：'+linkError.message};
-  const {data:role,error:roleError}=await client.rpc('workspace_my_discord_role');
+  const {data:allRoles,error:roleError}=await client.rpc('workspace_my_discord_roles');
+  const role=Array.isArray(allRoles)?Object.keys(roles).find(r=>allRoles.includes(r)):null;
   if(roleError)return {error:'権限を取得できません：'+roleError.message};
   if(!roles[role])return {error:'Discordアカウントが未登録、または無効です。'};
-  return {role,user};
+  return {role,roles:allRoles,user};
  }
  window.workspaceAccess=getAccess;
  async function init(){
@@ -44,6 +45,8 @@
   if(!access.role){location.replace('login.html');return;}
   const staff=['engineer','admin','staff'].includes(access.role);
   document.body.dataset.authRole=access.role;
+  const profileRoles=document.getElementById('workspace-profile-roles');
+  if(profileRoles)profileRoles.textContent='役職：'+access.roles.map(r=>roles[r]||r).join('、');
   document.querySelectorAll('[data-staff-only]').forEach(el=>el.hidden=!staff);
   if(['pending.html','registry.html','discord.html','members.html'].some(n=>location.pathname.endsWith('/'+n))&&!staff){
    document.querySelector('main')?.replaceChildren(document.createTextNode('運営専用ページです。'));
@@ -54,7 +57,7 @@
    const page=document.body.dataset.page;
    if(['pending','approved','registry'].includes(page)){
     const registryScript=document.createElement('script');registryScript.src='workspace-registry-cloud.js';
-    registryScript.onload=()=>{const script=document.createElement('script');script.src=page==='registry'?'workspace-registry-admin.js':'workspace-game-cloud.js?v=20261201-personal';document.body.appendChild(script);};
+    registryScript.onload=()=>{const script=document.createElement('script');script.src=page==='registry'?'workspace-registry-admin.js':'workspace-game-cloud.js?v=20261202-roles';document.body.appendChild(script);};
     document.body.appendChild(registryScript);
    }else{const script=document.createElement('script');script.src='game-pages.js';document.body.appendChild(script);}
   }

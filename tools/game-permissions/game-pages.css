@@ -500,3 +500,5 @@ body > header.workspace-unified-header .workspace-header-logout:hover {border-co
 .personal-permission-field [hidden]{display:none!important;}
 .personal-permission-field .stream-period-check{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;}
 .personal-permission-field .stream-period-check input[type=checkbox]{width:17px!important;height:17px!important;flex:0 0 17px!important;margin:0!important;padding:0!important;}
+
+.workspace-role-options{min-width:0;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.workspace-role-options legend{font-size:14px;font-weight:600;margin-bottom:8px}.workspace-member-form .workspace-role-options label,.workspace-member-edit .workspace-role-options label{display:inline-flex;flex-direction:row;align-items:center;gap:6px}.workspace-member-form .workspace-role-options input[type=checkbox],.workspace-member-edit .workspace-role-options input[type=checkbox]{width:16px;height:16px;min-width:16px;padding:0;margin:0;flex:none;appearance:auto}
