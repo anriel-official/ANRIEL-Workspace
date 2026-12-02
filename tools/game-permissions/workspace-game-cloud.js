@@ -143,7 +143,7 @@
   return `許諾状況：${record.status}　｜　スパチャ・スパステ：${superchat}　｜　収益化：${monetize}`;
  }
  function card(parent,record){
-  const card=text(parent,'article','');card.className='permission-entry';const heading=text(card,'h3','');heading.className='game-title-heading';const titleNode=text(heading,'span',title(record));if(page==='approved'&&record.details['individual-permission']){titleNode.className='individual-permission-title';text(heading,'span','許諾済：【'+personalRows(record.details).map(m=>m.name).join('、')+'】');}else if(page==='approved'&&expiryText(record.details)){const badge=text(heading,'span',expiryText(record.details));badge.className='stream-period-badge';}text(card,'p',statusSummary(record));
+  const card=text(parent,'article','');card.className='permission-entry';const heading=text(card,'h3','');heading.className='game-title-heading';const individual=page==='approved'&&record.details['individual-permission'];if(individual){const prefix=text(heading,'span','【個人許諾必須】');prefix.className='individual-permission-title';}const titleNode=text(heading,'span',title(record));if(individual){titleNode.style.color='#000';const names=text(heading,'strong','許諾済：'+personalRows(record.details).map(m=>'【'+m.name+'】').join(' '));names.style.color='#000';}else if(page==='approved'&&expiryText(record.details)){const badge=text(heading,'span',expiryText(record.details));badge.className='stream-period-badge';}text(card,'p',statusSummary(record));
   if(page==='pending'){
    text(card,'p','申請者：'+(applicantName(record)));
    text(card,'p','備考：'+(record.details['request-note']||'なし'));
