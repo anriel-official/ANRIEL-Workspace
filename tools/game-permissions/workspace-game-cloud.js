@@ -136,11 +136,14 @@
    input.dataset.conditionalWrapper=wrapper.id;
   }
  }
+ const noticeFields=[['必須記載','required-text'],['推奨記載','recommended-text'],['特記事項','coverage-notes']];
+ const hasNotice=value=>typeof value==='string'&&value.trim().length>0;
  function statusSummary(record){
   const d=record.details||{};
   const superchat=d.superchat||'未確認';
   const monetize=d.monetize||'未確認';
-  return `許諾状況：${record.status}　｜　スパチャ・スパステ：${superchat}　｜　収益化：${monetize}`;
+  const summary=`許諾状況：${record.status}　｜　スパチャ・スパステ：${superchat}　｜　収益化：${monetize}`;
+  return page==='approved'?summary+noticeFields.filter(([,key])=>hasNotice(d[key])).map(([label])=>'　｜　'+label+'有').join(''):summary;
  }
  function card(parent,record){
   const card=text(parent,'article','');card.className='permission-entry';
@@ -175,6 +178,8 @@
   const detail=text(card,'section','');detail.className='approved-detail';detail.hidden=true;
   button(actions,'詳細',()=>{detail.hidden=!detail.hidden;if(detail.hidden)return;detail.replaceChildren();
    for(const [label,key] of detailFields){const v=record.details[key];if(!v)continue;
+    const noticeField=noticeFields.find(([,field])=>field===key);
+    if(noticeField){if(!hasNotice(v))continue;const row=text(detail,'p','');const heading=text(row,'span',noticeField[0]+'：');heading.style.color='#bd2330';heading.style.fontWeight='bold';text(row,'span',v);continue;}
     if(key==='stream-end-date')text(detail,'p',label+'：'+expiryText(record.details));else if(key==='entryType')text(detail,'p',label+'：'+(v==='maker'?'メーカー全タイトル':'個別ゲーム'));else if(label.includes('URL'))urlLink(detail,label,v);else text(detail,'p',label+'：'+v)}
    showPersonal(detail,record.details);if(isOperator)button(detail,'編集',()=>editApproved(record,detail));
   });
