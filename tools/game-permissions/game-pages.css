@@ -6,8 +6,8 @@
 }
 
 .permission-card, .permission-entry, .permission-form {
-    background: #fff;
-    border: 1px solid #e4e7ef;
+    background: #ffffff;
+    border: 1px solid #f2f2f2;
     border-radius: 14px;
     padding: 22px;
 }
@@ -20,7 +20,7 @@
 }
 
 .permission-card:hover {
-    border-color: #6556c9;
+    border-color: #777777;
     transform: translateY(-2px);
 }
 
@@ -33,7 +33,7 @@
 .permission-form textarea,
 .permission-actions input {
     width: 100%;
-    border: 1px solid #d9dce7;
+    border: 1px solid #b0b0b0;
     border-radius: 9px;
     padding: 11px 12px;
     font: inherit;
@@ -47,27 +47,27 @@
     border: 0;
     border-radius: 9px;
     padding: 11px 16px;
-    background: #6556c9;
+    background: #777777;
     color: white;
     text-decoration: none;
     font: inherit;
     cursor: pointer;
 }
-.permission-actions .secondary, .permission-entry .secondary { background: #eeeef5; color: #35334b; }
+.permission-actions .secondary, .permission-entry .secondary { background: #f2f2f2; color: #171717; }
 .permission-list { display: grid; gap: 12px; margin: 20px 0; }
 .permission-entry h3 { margin: 0 0 8px; }
 .permission-entry p { white-space: pre-wrap; overflow-wrap: anywhere; }
-.permission-entry small { color: #687087; }
+.permission-entry small { color: #444444; }
 .permission-entry button { margin: 10px 8px 0 0; }
 .required { color: #a33a3a; font-size: .85em; }
-header a { color: #6556c9; }
+header a { color: #777777; }
 
 .registry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 24px 0; }
 .registry-list { list-style: none; padding: 0; margin: 12px 0 0; }
-.registry-item { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border-top: 1px solid #e4e7ef; padding: 10px 0; }
+.registry-item { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border-top: 1px solid #f2f2f2; padding: 10px 0; }
 .registry-item span { flex: 1 1 140px; overflow-wrap: anywhere; }
-.registry-item button, .permission-actions button { border: 0; border-radius: 9px; padding: 9px 12px; background: #6556c9; color: #fff; cursor: pointer; font: inherit; }
-.registry-item button.secondary { background: #eeeef5; color: #35334b; }
+.registry-item button, .permission-actions button { border: 0; border-radius: 9px; padding: 9px 12px; background: #777777; color: #ffffff; cursor: pointer; font: inherit; }
+.registry-item button.secondary { background: #f2f2f2; color: #171717; }
 
 /* 一覧のカテゴリ検索とお気に入り */
 .favorite-filter { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -77,23 +77,23 @@ header a { color: #6556c9; }
    UI refinement: cards, buttons, forms and lists
    ============================================= */
 :root {
-    --gp-accent: #6254bb;
-    --gp-accent-hover: #5143a7;
-    --gp-border: #dfe3ee;
-    --gp-muted: #667085;
-    --gp-focus: rgba(98, 84, 187, .18);
+    --gp-accent: #777777;
+    --gp-accent-hover: #444444;
+    --gp-border: #b0b0b0;
+    --gp-muted: #444444;
+    --gp-focus: rgba(0, 0, 0, .18);
 }
 
 .permission-grid { gap: 16px; margin-top: 26px; }
 .permission-card, .permission-entry, .permission-form {
     border-color: var(--gp-border);
     border-radius: 16px;
-    box-shadow: 0 3px 14px rgba(28, 35, 62, .035);
+    box-shadow: none;
 }
 .permission-card { padding: 25px; min-height: 150px; }
 .permission-card h2 { font-size: 19px; line-height: 1.4; margin: 0 0 12px; }
 .permission-card p { font-size: 14px; line-height: 1.75; }
-.permission-card:hover { border-color: var(--gp-accent); box-shadow: 0 9px 25px rgba(48, 37, 104, .09); }
+.permission-card:hover { border-color: var(--gp-accent); box-shadow: none; }
 .permission-card:focus-visible { outline: 3px solid var(--gp-focus); outline-offset: 3px; }
 
 .permission-actions { gap: 12px; margin: 24px 0; }
@@ -106,8 +106,8 @@ header a { color: #6556c9; }
     border: 1px solid var(--gp-border);
     border-radius: 10px;
     padding: 11px 13px;
-    background: #fff;
-    color: #25273a;
+    background: #ffffff;
+    color: #171717;
     font: inherit;
     transition: border-color .15s ease, box-shadow .15s ease;
 }
@@ -139,7 +139,7 @@ header a { color: #6556c9; }
     border: 1px solid transparent;
     border-radius: 10px;
     background: var(--gp-accent);
-    color: #fff;
+    color: #ffffff;
     font: inherit;
     font-size: 14px;
     font-weight: 600;
@@ -154,7 +154,7 @@ header a { color: #6556c9; }
 .registry-item button:hover,
 .permission-form button:hover {
     background: var(--gp-accent-hover);
-    box-shadow: 0 4px 10px rgba(98, 84, 187, .16);
+    box-shadow: none;
 }
 .permission-actions button:active,
 .permission-button:active,
@@ -173,14 +173,14 @@ header a { color: #6556c9; }
 .permission-entry .secondary,
 .registry-item button.secondary,
 .permission-form .secondary {
-    background: #f0eff8;
-    color: #433a7a;
-    border-color: #e2def3;
+    background: #f2f2f2;
+    color: #444444;
+    border-color: #f2f2f2;
 }
 .permission-actions .secondary:hover,
 .permission-entry .secondary:hover,
 .registry-item button.secondary:hover,
-.permission-form .secondary:hover { background: #e5e1f5; box-shadow: none; }
+.permission-form .secondary:hover { background: #f2f2f2; box-shadow: none; }
 button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none !important; }
 
 .favorite-filter {
@@ -191,7 +191,7 @@ button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none !important;
     min-height: 44px;
     border: 1px solid var(--gp-border);
     border-radius: 10px;
-    background: #fff;
+    background: #ffffff;
     font-size: 14px;
     cursor: pointer;
     white-space: nowrap;
@@ -233,9 +233,9 @@ header a:hover { text-decoration: underline; }
 
 /* 許諾済みゲームの詳細・編集 */
 .approved-detail[hidden] { display: none !important; }
-.approved-detail { margin-top: 24px; padding: 24px; border: 1px solid var(--border, #d4d4d8); border-radius: 12px; }
+.approved-detail { margin-top: 24px; padding: 24px; border: 1px solid var(--border, #b0b0b0); border-radius: 12px; }
 .game-detail-list { margin: 16px 0; }
-.detail-row { display: grid; grid-template-columns: minmax(130px, 1fr) 2fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border, #e4e4e7); }
+.detail-row { display: grid; grid-template-columns: minmax(130px, 1fr) 2fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border, #b0b0b0); }
 .detail-row dt { font-weight: 600; }
 .detail-row dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 #approved-editor { margin-top: 24px; }
@@ -248,26 +248,26 @@ body[data-page="approved"] .permission-entry h3 { font-size: 16px; margin: 0 0 3
 body[data-page="approved"] .permission-entry p { font-size: 13px; margin: 2px 0; line-height: 1.4; }
 body[data-page="approved"] .permission-entry .permission-actions { margin: 7px 0 0; gap: 7px; }
 body[data-page="approved"] .permission-entry button { margin: 0; padding: 6px 10px; min-height: 32px; font-size: 13px; }
-.application-history { margin: 20px 0; padding: 14px; background: #f7f7fa; border-radius: 10px; }
+.application-history { margin: 20px 0; padding: 14px; background: #f2f2f2; border-radius: 10px; }
 .application-history h4 { margin: 0 0 10px; }
 
 /* 各ゲームの直下に詳細を展開 */
-body[data-page="approved"] .permission-entry > .approved-detail { margin: 12px 0 0; padding: 14px; background: #fafaff; border-radius: 9px; }
+body[data-page="approved"] .permission-entry > .approved-detail { margin: 12px 0 0; padding: 14px; background: #ffffff; border-radius: 9px; }
 body[data-page="approved"] .permission-entry > .approved-detail h2 { font-size: 17px; margin: 0 0 8px; }
-body[data-page="approved"] .permission-entry > .approved-detail .permission-form { background: #fff; }
+body[data-page="approved"] .permission-entry > .approved-detail .permission-form { background: #ffffff; }
 body[data-page="approved"] #maker-permission-add { margin-top: 24px; }
 body[data-page="approved"] .permission-entry > p { overflow-wrap: anywhere; }
 
 /* 許諾中と新規追加を切り替えるタブ */
-.permission-tabs { display: flex; gap: 8px; border-bottom: 1px solid #d9dce7; margin: 24px 0 18px; }
-.permission-tab { appearance: none; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #52576a; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
-.permission-tab:hover { background: #f3f2fa; }
-.permission-tab[aria-selected="true"] { color: #4536a5; border-bottom-color: #6556c9; }
-.permission-tab:focus-visible { outline: 2px solid #6556c9; outline-offset: -2px; }
-.pending-count { display: inline-block; border-radius: 999px; background: #fff0d8; color: #8c4d00; padding: 2px 9px; font-size: .85em; font-weight: 700; }
+.permission-tabs { display: flex; gap: 8px; border-bottom: 1px solid #b0b0b0; margin: 24px 0 18px; }
+.permission-tab { appearance: none; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #444444; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.permission-tab:hover { background: #f2f2f2; }
+.permission-tab[aria-selected="true"] { color: #444444; border-bottom-color: #777777; }
+.permission-tab:focus-visible { outline: 2px solid #777777; outline-offset: -2px; }
+.pending-count { display: inline-block; border-radius: 999px; background: #f2f2f2; color: #171717; padding: 2px 9px; font-size: .85em; font-weight: 700; }
 .permission-tab-panel[hidden] { display: none !important; }
-.permission-tab-panel .application-history { border: 1px solid #e4e7ef; }
-.permission-tab-panel .application-history input[readonly], .permission-tab-panel .application-history textarea[readonly] { background: #f6f7f9; color: #515768; }
+.permission-tab-panel .application-history { border: 1px solid #f2f2f2; }
+.permission-tab-panel .application-history input[readonly], .permission-tab-panel .application-history textarea[readonly] { background: #f2f2f2; color: #444444; }
 
 /* 許諾中一覧：省スペースの概要表示 */
 body[data-page="pending"] #pending-list { gap: 8px; }
@@ -275,60 +275,60 @@ body[data-page="pending"] #pending-list .permission-entry { padding: 11px 15px; 
 body[data-page="pending"] #pending-list .permission-entry h3 { margin: 0 0 7px; font-size: 16px; }
 .pending-summary { margin: 0; display: grid; gap: 4px; }
 .pending-summary-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; font-size: 13px; line-height: 1.45; }
-.pending-summary-row dt { font-weight: 600; color: #52576a; }
+.pending-summary-row dt { font-weight: 600; color: #444444; }
 .pending-summary-row dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 body[data-page="pending"] #pending-list .permission-actions { margin: 9px 0 0; gap: 7px; }
 body[data-page="pending"] #pending-list .permission-actions button { padding: 6px 10px; min-height: 32px; font-size: 13px; }
-.permission-entry .danger-button { background: #fff; color: #aa2635; border: 1px solid #d9a1a7; }
+.permission-entry .danger-button { background: #ffffff; color: #aa2635; border: 1px solid #d9a1a7; }
 .permission-entry .danger-button:hover { background: #fff1f2; }
 .permission-entry .danger-button:focus-visible { outline: 2px solid #aa2635; outline-offset: 2px; }
 
 /* メーカー単位の許諾は個別ゲームと別枠で表示 */
 .maker-list-section, .individual-list-section { margin-top: 24px; }
-.maker-list-section { padding: 18px; border: 1px solid #d9dce7; border-radius: 12px; background: #f8f8fc; }
+.maker-list-section { padding: 18px; border: 1px solid #b0b0b0; border-radius: 12px; background: #ffffff; }
 .maker-list-section h2, .individual-list-section h2 { margin-top: 0; }
-.maker-list-section > p { font-size: 13px; color: #52576a; }
-.maker-list-section .permission-entry { background: #fff; }
-.maker-scope-fields { padding: 12px 14px; border: 1px solid #d9dce7; border-radius: 10px; margin: 8px 0 14px; }
+.maker-list-section > p { font-size: 13px; color: #444444; }
+.maker-list-section .permission-entry { background: #ffffff; }
+.maker-scope-fields { padding: 12px 14px; border: 1px solid #b0b0b0; border-radius: 10px; margin: 8px 0 14px; }
 .maker-preview { font-weight: 600; margin: 10px 0 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .maker-list-section { padding: 12px; } }
 
 /* ログイン・メンバー管理：他のゲーム許諾管理ページと統一 */
-.workspace-brand{color:#25273a;text-decoration:none;font-weight:700;font-size:16px}
-.workspace-header-link,.workspace-text-link{color:#6254bb;text-decoration:none;font-weight:600}
+.workspace-brand{color:#171717;text-decoration:none;font-weight:700;font-size:16px}
+.workspace-header-link,.workspace-text-link{color:#777777;text-decoration:none;font-weight:600}
 .workspace-header-link:hover,.workspace-text-link:hover{text-decoration:underline}
 .workspace-auth-main{max-width:620px;margin:64px auto;padding:0 22px}
-.workspace-panel{background:#fff;border:1px solid #dfe3ee;border-radius:16px;padding:26px;box-shadow:0 3px 14px rgba(28,35,62,.035);margin:22px 0}
+.workspace-panel{background:#ffffff;border:1px solid #b0b0b0;border-radius:16px;padding:26px;box-shadow:none;margin:22px 0}
 .workspace-login-panel{padding:36px}
-.workspace-eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700;color:#6254bb;margin:0 0 14px}
+.workspace-eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700;color:#777777;margin:0 0 14px}
 .workspace-description{line-height:1.8;margin:12px 0 26px}
 .workspace-status{min-height:1.5em;line-height:1.6;overflow-wrap:anywhere}
-.workspace-login-footer{margin-top:24px;padding-top:18px;border-top:1px solid #e4e7ef}
+.workspace-login-footer{margin-top:24px;padding-top:18px;border-top:1px solid #f2f2f2}
 .workspace-primary-button,.workspace-secondary-button{font:inherit;border-radius:9px;padding:10px 16px;cursor:pointer;min-height:42px}
-.workspace-primary-button{border:1px solid #6254bb;background:#6254bb;color:white}
-.workspace-primary-button:hover{background:#5143a7}
-.workspace-secondary-button{border:1px solid #d9dce7;background:#f6f7fb;color:#35334b}
-.workspace-secondary-button:hover{background:#eeedf8}
+.workspace-primary-button{border:1px solid #777777;background:#777777;color:white}
+.workspace-primary-button:hover{background:#444444}
+.workspace-secondary-button{border:1px solid #b0b0b0;background:#f2f2f2;color:#171717}
+.workspace-secondary-button:hover{background:#f2f2f2}
 .workspace-primary-button:disabled,.workspace-secondary-button:disabled{opacity:.6;cursor:wait}
 .workspace-page-heading p{line-height:1.7}
 .workspace-panel h2{margin:0 0 18px}
 .workspace-member-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .workspace-member-form label,.workspace-member-edit label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:14px}
-.workspace-member-form input,.workspace-member-form select,.workspace-member-edit input,.workspace-member-edit select{width:100%;padding:11px 12px;border:1px solid #d9dce7;border-radius:9px;background:#fff;color:#25273a;font:inherit;min-width:0}
+.workspace-member-form input,.workspace-member-form select,.workspace-member-edit input,.workspace-member-edit select{width:100%;padding:11px 12px;border:1px solid #b0b0b0;border-radius:9px;background:#ffffff;color:#171717;font:inherit;min-width:0}
 .workspace-form-actions{display:flex;align-items:end}
 .workspace-section-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:16px}
 .workspace-section-heading h2{margin:0}.workspace-section-heading p{font-size:13px;margin:0}
 .workspace-member-list{display:grid;gap:10px}
-.workspace-member-row{border:1px solid #e4e7ef;border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center}
+.workspace-member-row{border:1px solid #f2f2f2;border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center}
 .workspace-member-identity{display:flex;flex-direction:column;gap:6px;min-width:0}
 .workspace-member-name{font-size:16px;overflow-wrap:anywhere}
-.workspace-member-id{font-size:12px;color:#687087;overflow-wrap:anywhere}
+.workspace-member-id{font-size:12px;color:#444444;overflow-wrap:anywhere}
 .workspace-member-meta,.workspace-member-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.workspace-role,.workspace-enabled,.workspace-disabled{font-size:12px;border-radius:7px;padding:5px 8px;background:#efedfa;color:#514b83}
-.workspace-enabled{background:#eef7f0;color:#28613c}.workspace-disabled{background:#f5eff0;color:#94404d}
+.workspace-role,.workspace-enabled,.workspace-disabled{font-size:12px;border-radius:7px;padding:5px 8px;background:#f2f2f2;color:#444444}
+.workspace-enabled{background:#f2f2f2;color:#171717}.workspace-disabled{background:#f5eff0;color:#94404d}
 .workspace-member-actions button{padding:7px 11px;min-height:36px;font-size:13px}
-.workspace-member-edit{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;border-top:1px solid #e4e7ef;padding-top:16px}
-.workspace-empty{padding:16px;color:#687087}
+.workspace-member-edit{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;border-top:1px solid #f2f2f2;padding-top:16px}
+.workspace-empty{padding:16px;color:#444444}
 @media(max-width:750px){.workspace-member-row{grid-template-columns:1fr}.workspace-member-edit{grid-template-columns:1fr}.workspace-member-form{grid-template-columns:1fr}.workspace-login-panel{padding:24px}.workspace-auth-main{margin:36px auto}}
 
 /* マイページ：共通カード・フォームデザインに統一 */
@@ -339,24 +339,24 @@ body[data-page="mypage"] .permission-entry{padding:16px 20px}
 body[data-page="mypage"] .workspace-personal-form{max-width:760px;margin:14px 0 0;padding:0;border:0;box-shadow:none;background:transparent}
 body[data-page="mypage"] .workspace-personal-form label{margin:16px 0 8px}
 body[data-page="mypage"] .workspace-personal-form input:not([type="checkbox"]),
-body[data-page="mypage"] .workspace-personal-form textarea{width:100%;padding:11px 13px;border:1px solid var(--gp-border);border-radius:10px;background:#fff;color:#25273a;font:inherit}
+body[data-page="mypage"] .workspace-personal-form textarea{width:100%;padding:11px 13px;border:1px solid var(--gp-border);border-radius:10px;background:#ffffff;color:#171717;font:inherit}
 body[data-page="mypage"] .workspace-checkbox-label{display:flex;align-items:center;gap:10px;font-weight:500}
 body[data-page="mypage"] .workspace-checkbox-label input{width:18px;height:18px;accent-color:var(--gp-accent)}
 body[data-page="mypage"] .workspace-personal-list{display:grid;gap:10px;margin-top:16px}
-body[data-page="mypage"] .workspace-personal-list>p{margin:0;padding:14px 16px;background:#fff;border:1px solid var(--gp-border);border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap}
-body[data-page="mypage"] .workspace-personal-list button{margin-left:12px;padding:6px 12px;border:1px solid var(--gp-border);border-radius:8px;background:#f6f7fb;color:#35334b;font:inherit;cursor:pointer}
+body[data-page="mypage"] .workspace-personal-list>p{margin:0;padding:14px 16px;background:#ffffff;border:1px solid var(--gp-border);border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+body[data-page="mypage"] .workspace-personal-list button{margin-left:12px;padding:6px 12px;border:1px solid var(--gp-border);border-radius:8px;background:#f2f2f2;color:#171717;font:inherit;cursor:pointer}
 @media(max-width:640px){body[data-page="mypage"] .workspace-panel{padding:18px}}
 
 /* My page compact tabbed layout */
 .workspace-profile-panel h2{margin:0 0 16px}
 .workspace-profile-line{display:flex;align-items:center;gap:14px}
-.workspace-profile-line img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#eeedf6}
+.workspace-profile-line img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#f2f2f2}
 .workspace-profile-line strong{font-size:17px}
 .workspace-profile-line p{margin:5px 0 0;font-size:12px;overflow-wrap:anywhere}
-.workspace-my-tabs{display:flex;gap:8px;border-bottom:1px solid #dddfea;margin-top:20px}
-.workspace-my-tabs button{background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 16px;font:inherit;font-weight:600;color:#60667c;cursor:pointer}
-.workspace-my-tabs button[aria-selected="true"]{color:#5144ad;border-bottom-color:#6556c9}
-.workspace-my-tabs button:focus-visible{outline:2px solid #6556c9;outline-offset:2px}
+.workspace-my-tabs{display:flex;gap:8px;border-bottom:1px solid #b0b0b0;margin-top:20px}
+.workspace-my-tabs button{background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 16px;font:inherit;font-weight:600;color:#444444;cursor:pointer}
+.workspace-my-tabs button[aria-selected="true"]{color:#444444;border-bottom-color:#777777}
+.workspace-my-tabs button:focus-visible{outline:2px solid #777777;outline-offset:2px}
 body[data-page="mypage"] .workspace-mypage-section{margin:14px 0}
 body[data-page="mypage"] .workspace-mypage-section h2{margin:0 0 12px}
 body[data-page="mypage"] .permission-list{gap:7px}
@@ -366,39 +366,39 @@ body[data-page="mypage"] .workspace-compact-application p{font-size:12px;line-he
 body[data-page="mypage"] .workspace-compact-application a{display:inline-block;font-size:12px;margin:4px 10px 0 0}
 body[data-page="mypage"] .workspace-personal-list{gap:7px;margin-top:8px}
 body[data-page="mypage"] .workspace-personal-list>p{padding:10px 12px;font-size:13px}
-.workspace-personal-editor{margin-top:18px;border-top:1px solid #e5e6ee;padding-top:14px}
-.workspace-personal-editor summary{cursor:pointer;font-weight:600;color:#5144ad}
+.workspace-personal-editor{margin-top:18px;border-top:1px solid #f2f2f2;padding-top:14px}
+.workspace-personal-editor summary{cursor:pointer;font-weight:600;color:#444444}
 
 /* My page: compact favorites and standalone memo tab */
-body[data-page="mypage"] .workspace-favorite-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid #e4e6ed;border-radius:9px;background:#fff}
+body[data-page="mypage"] .workspace-favorite-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid #f2f2f2;border-radius:9px;background:#ffffff}
 body[data-page="mypage"] .workspace-favorite-info{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;font-size:13px}
-body[data-page="mypage"] .workspace-favorite-info small{font-size:11px;color:#697083}
-body[data-page="mypage"] .workspace-unfavorite{flex-shrink:0;border:1px solid #d7d9e3;border-radius:7px;padding:7px 10px;background:#fff;color:#4b5061;font:inherit;font-size:12px;cursor:pointer}
+body[data-page="mypage"] .workspace-favorite-info small{font-size:11px;color:#444444}
+body[data-page="mypage"] .workspace-unfavorite{flex-shrink:0;border:1px solid #b0b0b0;border-radius:7px;padding:7px 10px;background:#ffffff;color:#171717;font:inherit;font-size:12px;cursor:pointer}
 body[data-page="mypage"] .workspace-memo-list{display:grid;gap:9px;margin-top:16px}
-body[data-page="mypage"] .workspace-memo-item{border:1px solid #e4e6ed;border-radius:10px;padding:12px 14px;background:#fff}
+body[data-page="mypage"] .workspace-memo-item{border:1px solid #f2f2f2;border-radius:10px;padding:12px 14px;background:#ffffff}
 body[data-page="mypage"] .workspace-memo-item h3{margin:0 0 6px;font-size:14px}
 body[data-page="mypage"] .workspace-memo-item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 body[data-page="mypage"] .workspace-memo-item .permission-actions{margin-top:9px}
-body[data-page="mypage"] .workspace-memo-count{font-size:12px;color:#697083;font-weight:400}
+body[data-page="mypage"] .workspace-memo-count{font-size:12px;color:#444444;font-weight:400}
 body[data-page="mypage"] .workspace-my-tabs{overflow-x:auto}
 body[data-page="mypage"] .workspace-my-tabs button{white-space:nowrap}
 @media(max-width:600px){body[data-page="mypage"] .workspace-favorite-row{align-items:flex-start;flex-direction:column}}
 
 /* 全ページ共通ヘッダー：左にナビゲーション、右にDiscordプロフィール */
 body > header.workspace-unified-header {display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-.workspace-header-brand {font-weight:750;color:#25273a!important;text-decoration:none!important;white-space:nowrap;}
+.workspace-header-brand {font-weight:750;color:#171717!important;text-decoration:none!important;white-space:nowrap;}
 .workspace-header-nav {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.workspace-header-nav a {display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid #dfe1eb;border-radius:9px;background:#fff;color:#50498a;text-decoration:none;font-size:13px;font-weight:600;}
-.workspace-header-nav a:hover {background:#f5f3ff;border-color:#aea4e7;text-decoration:none;}
+.workspace-header-nav a {display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid #b0b0b0;border-radius:9px;background:#ffffff;color:#444444;text-decoration:none;font-size:13px;font-weight:600;}
+.workspace-header-nav a:hover {background:#ffffff;border-color:#b0b0b0;text-decoration:none;}
 .workspace-unified-header .workspace-account {margin-left:auto;}
 @media(max-width:640px){.workspace-unified-header .workspace-account{margin-left:0}.workspace-header-nav{order:3;width:100%;}.workspace-header-nav a{flex:1;justify-content:center;}}
 #workspace-sync-status {font-weight:600;}
 
 /* Management editor: one panel at a time */
-.registry-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:24px 0 16px; border-bottom:1px solid #dfe1eb; }
-.registry-tabs button { border:0; border-bottom:3px solid transparent; padding:12px 18px; background:transparent; color:#514c68; cursor:pointer; font:inherit; font-weight:600; }
-.registry-tabs button[aria-selected="true"] { border-bottom-color:#6556c9; color:#43359e; }
-.registry-tabs button:focus-visible { outline:2px solid #6556c9; outline-offset:2px; }
+.registry-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:24px 0 16px; border-bottom:1px solid #b0b0b0; }
+.registry-tabs button { border:0; border-bottom:3px solid transparent; padding:12px 18px; background:transparent; color:#444444; cursor:pointer; font:inherit; font-weight:600; }
+.registry-tabs button[aria-selected="true"] { border-bottom-color:#777777; color:#444444; }
+.registry-tabs button:focus-visible { outline:2px solid #777777; outline-offset:2px; }
 .registry-panels > [hidden] { display:none !important; }
 .registry-panels > .permission-card { max-width:100%; }
 /* Shared header: workspace index first, current tool second */
@@ -411,8 +411,8 @@ body > header.workspace-unified-header { gap:14px; }
 /* Shared registry single-select chips */
 .registry-chooser { display:grid; gap:10px; margin:8px 0 16px; }
 .registry-choices { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px; }
-button.registry-choice { width:auto; min-width:72px; padding:8px 13px; border:1px solid #c9c7d9; border-radius:8px; background:#fff; color:#302d42; cursor:pointer; font:inherit; }
-button.registry-choice[aria-pressed="true"] { background:#e8e5fb; border-color:#6556c9; color:#43359e; font-weight:700; }
+button.registry-choice { width:auto; min-width:72px; padding:8px 13px; border:1px solid #b0b0b0; border-radius:8px; background:#ffffff; color:#171717; cursor:pointer; font:inherit; }
+button.registry-choice[aria-pressed="true"] { background:#f2f2f2; border-color:#777777; color:#444444; font-weight:700; }
 .registry-custom-row { display:flex; flex-wrap:wrap; gap:8px; }
 .registry-custom-row input { flex:1 1 220px; min-width:0; }
 .registry-custom-row button { flex:0 0 auto; }
@@ -428,14 +428,14 @@ button.registry-choice[aria-pressed="true"] { background:#e8e5fb; border-color:#
 .stream-period-check{display:flex;align-items:center;gap:8px;font-weight:500;}
 .stream-period-check input{width:auto;}
 .stream-period-field input[type=date]{max-width:260px;}
-.stream-period-field small{color:#687082;}
+.stream-period-field small{color:#444444;}
 .game-title-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
 .stream-period-badge{display:inline-flex;align-items:center;border:1.5px solid #c42c37;border-radius:999px;padding:3px 9px;color:#bd2330;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;}
 
 /* Minimal shared header navigation: workspace > game management */
 body > header.workspace-unified-header { display:flex; align-items:center; flex-wrap:nowrap; gap:20px; }
 .workspace-unified-header .workspace-header-brand { order:0; flex:none; }
-.workspace-unified-header .workspace-header-tool { order:1; font-size:14px; font-weight:600; color:#50498a; text-decoration:none; white-space:nowrap; }
+.workspace-unified-header .workspace-header-tool { order:1; font-size:14px; font-weight:600; color:#444444; text-decoration:none; white-space:nowrap; }
 .workspace-unified-header .workspace-header-tool:hover { text-decoration:underline; }
 .workspace-unified-header .workspace-account { order:2; margin-left:auto; gap:12px; flex:none; }
 @media(max-width:600px) { body > header.workspace-unified-header { gap:10px; flex-wrap:wrap; } .workspace-unified-header .workspace-account { margin-left:auto; } .workspace-unified-header .workspace-header-tool { font-size:12px; } }
@@ -443,19 +443,19 @@ body > header.workspace-unified-header { display:flex; align-items:center; flex-
 /* Header: show Discord avatar and member name; boxed logout button */
 body > header.workspace-unified-header .workspace-account-link {
   display:inline-flex;align-items:center;gap:9px;padding:5px 10px;
-  border:1px solid #e0e3ec;border-radius:999px;background:#fff;max-width:240px;
+  border:1px solid #b0b0b0;border-radius:999px;background:#ffffff;max-width:240px;
 }
-body > header.workspace-unified-header .workspace-account-link:hover {background:#f5f3ff;border-color:#aea4e7;opacity:1;}
+body > header.workspace-unified-header .workspace-account-link:hover {background:#ffffff;border-color:#b0b0b0;opacity:1;}
 body > header.workspace-unified-header .workspace-account-name {display:inline;max-width:155px;}
 body > header.workspace-unified-header .workspace-header-logout {
-  border:1px solid #d9dce7;border-radius:10px;background:#fff;
-  padding:9px 14px;color:#25273a;text-decoration:none;
+  border:1px solid #b0b0b0;border-radius:10px;background:#ffffff;
+  padding:9px 14px;color:#171717;text-decoration:none;
 }
-body > header.workspace-unified-header .workspace-header-logout:hover {border-color:#8c7ee5;background:#f5f3ff;text-decoration:none;}
+body > header.workspace-unified-header .workspace-header-logout:hover {border-color:#777777;background:#ffffff;text-decoration:none;}
 @media(max-width:600px){body > header.workspace-unified-header .workspace-account-name{max-width:100px}}
 
 /* Optional Discord notification on permission edits */
-.permission-discord-notify{margin:20px 0;padding:16px;border:1px solid #dce0e9;border-radius:10px}
+.permission-discord-notify{margin:20px 0;padding:16px;border:1px solid #b0b0b0;border-radius:10px}
 .permission-discord-notify legend{font-weight:700;padding:0 6px}
 .permission-discord-notify .permission-notify-toggle,.permission-discord-notify .permission-notify-member{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;margin:8px 0}
 .permission-discord-notify input[type="checkbox"]{width:17px!important;height:17px!important;min-width:17px;min-height:17px;margin:0!important;flex:0 0 17px;appearance:auto}
@@ -502,3 +502,10 @@ body > header.workspace-unified-header .workspace-header-logout:hover {border-co
 .personal-permission-field .stream-period-check input[type=checkbox]{width:17px!important;height:17px!important;flex:0 0 17px!important;margin:0!important;padding:0!important;}
 
 .workspace-role-options{min-width:0;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.workspace-role-options legend{font-size:14px;font-weight:600;margin-bottom:8px}.workspace-member-form .workspace-role-options label,.workspace-member-edit .workspace-role-options label{display:inline-flex;flex-direction:row;align-items:center;gap:6px}.workspace-member-form .workspace-role-options input[type=checkbox],.workspace-member-edit .workspace-role-options input[type=checkbox]{width:16px;height:16px;min-width:16px;padding:0;margin:0;flex:none;appearance:auto}
+
+/* Monochrome theme */
+:root { --gp-accent:#171717; --gp-accent-hover:#333; --gp-border:#999; --gp-muted:#666; --gp-focus:rgba(0,0,0,.2); }
+.permission-card,.permission-entry,.permission-form,.workspace-panel,.maker-list-section { border-color:#777; background:#fff; }
+.permission-tab[aria-selected="true"],.workspace-my-tabs button[aria-selected="true"],.registry-tabs button[aria-selected="true"],button.registry-choice[aria-pressed="true"] { background:#171717; color:#fff; border-color:#171717; }
+.permission-actions .secondary,.permission-entry .secondary,.registry-item button.secondary,.permission-form .secondary,.workspace-secondary-button { background:#fff; color:#171717; border-color:#999; }
+.permission-entry .danger-button { color:#aa2635; border-color:#d9a1a7; }

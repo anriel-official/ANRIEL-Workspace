@@ -5,31 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ANRIEL Workspace | AN:RIEL</title>
   <meta name="description" content="AN:RIELメンバー向けの業務ツールポータル">
-  <link rel="stylesheet" href="css/style.css?v=20261117-header2">
+  <link rel="stylesheet" href="css/style.css?v=20261202-mono">
   <style>
     :root { color-scheme: light; }
-    body { min-height:100vh; background:#f6f7fb; }
+    body { min-height:100vh; background:#fff; }
     .portal-header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
-    .portal-brand { font-weight:750; letter-spacing:.025em; color:#25273a; text-decoration:none; font-size:18px; }
+    .portal-brand { font-weight:750; letter-spacing:.025em; color:#171717; text-decoration:none; font-size:18px; }
     .portal-header-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-    .portal-user { color:#687087; font-size:13px; }
-    .portal-button { appearance:none; background:#fff; border:1px solid #d9dce7; border-radius:10px; padding:9px 14px; font:inherit; font-size:13px; color:#25273a; cursor:pointer; text-decoration:none; }
-    .portal-button:hover { border-color:#8c7ee5; }
+    .portal-user { color:#444444; font-size:13px; }
+    .portal-button { appearance:none; background:#ffffff; border:1px solid #b0b0b0; border-radius:10px; padding:9px 14px; font:inherit; font-size:13px; color:#171717; cursor:pointer; text-decoration:none; }
+    .portal-button:hover { border-color:#777777; }
     .portal-main { max-width:1050px; margin:0 auto; padding:62px 22px 90px; }
-    .portal-eyebrow { color:#6b638e; font-size:12px; font-weight:750; letter-spacing:.14em; margin:0 0 12px; }
+    .portal-eyebrow { color:#444444; font-size:12px; font-weight:750; letter-spacing:.14em; margin:0 0 12px; }
     .portal-title { font-size:clamp(30px,5vw,43px); line-height:1.2; margin:0 0 16px; letter-spacing:-.035em; }
     .portal-lead { margin:0; line-height:1.85; max-width:650px; }
     .portal-section-title { font-size:20px; margin:56px 0 20px; }
     .portal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
-    .portal-card { display:block; background:white; border:1px solid #e4e7ef; border-radius:18px; padding:26px; text-decoration:none; color:inherit; box-shadow:0 6px 24px #25305008; transition:border-color .15s,transform .15s; }
-    .portal-card:hover { border-color:#8c7ee5; transform:translateY(-2px); }
+    .portal-card { display:block; background:white; border:1px solid #555; border-radius:18px; padding:26px; text-decoration:none; color:inherit; box-shadow:none; transition:border-color .15s,transform .15s; }
+    .portal-card:hover { border-color:#777777; transform:translateY(-2px); }
     .portal-card h3 { font-size:19px; margin:0 0 10px; }
     .portal-card p { margin:0; line-height:1.7; }
-    .portal-card .portal-card-link { display:inline-block; margin-top:22px; font-size:13px; color:#514b83; font-weight:700; }
-    .portal-placeholder { border:1px dashed #d7dbe6; border-radius:18px; padding:26px; color:#687087; background:#fafbfe; }
-    .portal-placeholder h3 { margin:0 0 10px; font-size:17px; color:#52596c; }
+    .portal-card .portal-card-link { display:inline-block; margin-top:22px; font-size:13px; color:#444444; font-weight:700; }
+    .portal-placeholder { border:1px dashed #b0b0b0; border-radius:18px; padding:26px; color:#444444; background:#ffffff; }
+    .portal-placeholder h3 { margin:0 0 10px; font-size:17px; color:#444444; }
     .portal-placeholder p { margin:0; line-height:1.7; }
-    .portal-status { font-size:14px; color:#687087; margin:18px 0; line-height:1.8; }
+    .portal-status { font-size:14px; color:#444444; margin:18px 0; line-height:1.8; }
     .portal-error { color:#9a2836; }
     [hidden] { display:none !important; }
     @media (max-width:600px) { .portal-header { align-items:flex-start; } .portal-main { padding-top:42px; } }

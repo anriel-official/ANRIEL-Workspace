@@ -1,7 +1,7 @@
 :root {
     font-family:system-ui,'Segoe UI',sans-serif;
-    color:#25273a;
-    background:#f6f7fb
+    color:#171717;
+    background:#f2f2f2
 }
 * {
     box-sizing:border-box
@@ -11,8 +11,8 @@ body {
 }
 header {
     padding:19px max(22px,calc((100vw - 1100px)/2));
-    background:#fff;
-    border-bottom:1px solid #e4e7ef;
+    background:#ffffff;
+    border-bottom:1px solid #f2f2f2;
     display:flex;
     justify-content:space-between;
     align-items:center
@@ -31,20 +31,20 @@ h2 {
     margin:30px 0 18px
 }
 p {
-    color:#687087
+    color:#444444
 }
 aside {
-    background:#fff7de;
-    border:1px solid #f3e5ae;
-    color:#705b24;
+    background:#f2f2f2;
+    border:1px solid #b0b0b0;
+    color:#171717;
     border-radius:12px;
     padding:15px;
     margin:24px 0
 }
 .pill {
     font-size:12px;
-    color:#514b83;
-    background:#efedfa;
+    color:#444444;
+    background:#f2f2f2;
     border-radius:99px;
     padding:7px 12px
 }
@@ -54,7 +54,7 @@ aside {
 }
 .toolbar input,.toolbar select {
     padding:12px;
-    border:1px solid #d9dce7;
+    border:1px solid #b0b0b0;
     border-radius:11px;
     background:white;
     font:inherit
@@ -71,15 +71,14 @@ aside {
     display:block;
     text-decoration:none;
     color:inherit;
-    background:#fff;
-    border:1px solid #e4e7ef;
+    background:#ffffff;
+    border:1px solid #f2f2f2;
     border-radius:17px;
     padding:22px;
     min-height:170px;
-    box-shadow:0 5px 24px #25305008
-}
+    box-shadow:none}
 .card:hover {
-    border-color:#8c7ee5;
+    border-color:#777777;
     transform:translateY(-2px)
 }
 .card h3 {
@@ -92,10 +91,10 @@ aside {
 }
 .card .category {
     font-size:12px;
-    color:#6c60b4
+    color:#777777
 }
 .empty {
-    color:#687087
+    color:#444444
 }
 @media(max-width:600px) {
     .toolbar {
@@ -109,10 +108,10 @@ aside {
 /* Shared Workspace account control */
 body > header {gap:14px;flex-wrap:wrap}
 .workspace-account{margin-left:auto;display:flex;align-items:center}
-.workspace-account-link{display:flex;align-items:center;gap:9px;padding:5px 10px;border:1px solid #e0e3ec;border-radius:999px;background:#fff;color:#30334b!important;text-decoration:none!important;font-size:13px;font-weight:650;max-width:240px}
-.workspace-account-link:hover{background:#f5f3ff;border-color:#aea4e7}
+.workspace-account-link{display:flex;align-items:center;gap:9px;padding:5px 10px;border:1px solid #b0b0b0;border-radius:999px;background:#ffffff;color:#171717!important;text-decoration:none!important;font-size:13px;font-weight:650;max-width:240px}
+.workspace-account-link:hover{background:#ffffff;border-color:#b0b0b0}
 .workspace-account-avatar,.workspace-avatar-fallback{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
-.workspace-avatar-fallback{display:grid;place-items:center;background:#eae7f7;color:#554aa0}
+.workspace-avatar-fallback{display:grid;place-items:center;background:#f2f2f2;color:#444444}
 .workspace-account-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [hidden]{display:none!important}
 @media(max-width:600px){.workspace-account-link{max-width:180px}.workspace-account-name{max-width:110px}}
@@ -123,15 +122,15 @@ body > header .workspace-account-link { padding:0; border:0; background:transpar
 body > header .workspace-account-link:hover { background:transparent; opacity:.8; }
 body > header .workspace-account-name { display:none; }
 body > header .workspace-account-avatar, body > header .workspace-avatar-fallback { width:36px; height:36px; }
-.workspace-header-logout { border:0; background:transparent; padding:8px 4px; font:inherit; font-size:13px; color:#30334b; cursor:pointer; white-space:nowrap; }
+.workspace-header-logout { border:0; background:transparent; padding:8px 4px; font:inherit; font-size:13px; color:#171717; cursor:pointer; white-space:nowrap; }
 .workspace-header-logout:hover { text-decoration:underline; }
 
 /* Header: restore avatar + member name, with separate bordered logout */
 body > header .workspace-account-link {
   display:inline-flex;align-items:center;gap:9px;padding:5px 10px;
-  border:1px solid #e0e3ec;border-radius:999px;background:#fff;max-width:240px;
+  border:1px solid #b0b0b0;border-radius:999px;background:#ffffff;max-width:240px;
 }
-body > header .workspace-account-link:hover {background:#f5f3ff;border-color:#aea4e7;opacity:1;}
+body > header .workspace-account-link:hover {background:#ffffff;border-color:#b0b0b0;opacity:1;}
 body > header .workspace-account-name {display:inline;max-width:155px;}
 body > header .workspace-account {gap:10px;}
 .portal-header-actions {margin-left:auto;}
@@ -139,10 +138,18 @@ body > header .workspace-account {gap:10px;}
 
 /* Header account layout for portal and all game pages */
 body > header .workspace-account {display:flex;align-items:center;gap:12px;margin-left:auto;min-width:0}
-body > header .workspace-account-link {display:inline-flex;align-items:center;gap:9px;padding:5px 10px;border:1px solid #e0e3ec;border-radius:999px;background:#fff;max-width:260px;min-width:0;text-decoration:none}
+body > header .workspace-account-link {display:inline-flex;align-items:center;gap:9px;padding:5px 10px;border:1px solid #b0b0b0;border-radius:999px;background:#ffffff;max-width:260px;min-width:0;text-decoration:none}
 body > header .workspace-account-name {display:inline;max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body > header .workspace-account-avatar,body > header .workspace-avatar-fallback {width:32px;height:32px}
-body > header .workspace-header-logout,body > header #portal-logout {border:1px solid #d9dce7;border-radius:10px;background:#fff;padding:9px 14px;color:#25273a;cursor:pointer;white-space:nowrap}
-body > header .workspace-header-logout:hover,body > header #portal-logout:hover {border-color:#8c7ee5;background:#f5f3ff}
+body > header .workspace-header-logout,body > header #portal-logout {border:1px solid #b0b0b0;border-radius:10px;background:#ffffff;padding:9px 14px;color:#171717;cursor:pointer;white-space:nowrap}
+body > header .workspace-header-logout:hover,body > header #portal-logout:hover {border-color:#777777;background:#ffffff}
 body > header .portal-header-actions {display:flex;align-items:center;gap:12px;margin-left:auto}
 @media(max-width:600px){body > header .workspace-account-name{max-width:100px}body > header .workspace-account-link{max-width:175px}}
+
+/* Monochrome theme */
+:root { background:#fff; color:#171717; color-scheme:light; }
+body { background:#fff; }
+header { border-bottom-color:#999; }
+.card { border-color:#555; }
+.card:hover { border-color:#111; }
+input[type="checkbox"],input[type="radio"] { accent-color:#171717; }
