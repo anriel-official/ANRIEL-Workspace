@@ -7,19 +7,19 @@
     <link rel="stylesheet" href="../../css/style.css?v=20261202-black-border">
     <link rel="stylesheet" href="game-pages.css?v=20261202-black-border">
     
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script><script src="supabase-config.js" defer></script><script src="workspace-discord-auth.js?v=20261202-category-sort" defer></script><script src="../../js/workspace-account.js" defer></script></head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script><script src="supabase-config.js" defer></script><script src="workspace-discord-auth.js?v=20261202-clean-text" defer></script><script src="../../js/workspace-account.js" defer></script></head>
 <body data-page="pending">
     <header class="workspace-unified-header"><a class="workspace-header-brand" href="../../index.html">ANRIEL Workspace</a><a class="workspace-header-tool" href="index.html">ゲーム管理ページ</a></header>
     <main>
         <h1>許諾中・新規追加</h1>
-        <p>申請されたゲームを運営が確認できます。運営はこの画面からゲームを直接追加することもできます。</p>
+        
 <div class="permission-tabs" role="tablist" aria-label="許諾中・新規追加の切り替え">
 <button type="button" id="tab-pending" class="permission-tab" role="tab" aria-controls="pending-panel" aria-selected="true">許諾中 <span id="pending-tab-count" class="pending-count">0</span></button>
 <button type="button" id="tab-add" class="permission-tab" role="tab" aria-controls="direct-add-section" aria-selected="false">新規追加</button>
 </div>
 <section id="pending-panel" class="permission-tab-panel" role="tabpanel" aria-labelledby="tab-pending">
 <h2>許諾中 <span id="pending-count" class="pending-count" aria-live="polite">0件</span></h2>
-<p>未確認・確認中・申請中の案件を表示します。処理が必要な案件は件数でお知らせします。</p>
+
 <div id="pending-list" class="permission-list"></div>
 <h2>申請内容・許諾情報の編集</h2>
 <form id="review-form" class="permission-form">
@@ -50,7 +50,7 @@
 <div class="permission-actions"><button type="submit">許諾情報を保存</button></div>
 </form></section><section class="permission-form permission-tab-panel" id="direct-add-section" role="tabpanel" aria-labelledby="tab-add" hidden>
 <h2>新規追加</h2>
-<p>ゲーム名だけでなく、メーカー単位の包括許諾も登録できます。メーカー単位の場合、ゲームタイトルの入力は不要です。入力項目はすべて任意ですが、ゲーム名またはメーカー名のいずれかを入力してください。</p>
+
 <form id="direct-add-form">
 <label for="direct-entry-type">登録対象</label><select id="direct-entry-type"><option value="game">個別ゲーム</option><option value="maker">メーカー全タイトル</option></select>
 <div class="individual-title-field" data-prefix="direct"><label for="direct-title">ゲームタイトル</label><input id="direct-title" maxlength="200"></div>

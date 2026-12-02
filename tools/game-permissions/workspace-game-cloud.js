@@ -56,7 +56,7 @@
   if(error)throw error;records=data||[];
   const {data:f,error:fe}=await client.from('workspace_game_favorites').select('game_key').eq('auth_user_id',uid);
   if(!fe)favoriteKeys=new Set((f||[]).map(x=>x.game_key));
-  render();if(page!=='approved')notice('Supabaseと同期しました。');
+  render();if(page!=='approved'&&page!=='pending')notice('Supabaseと同期しました。');
  }
  async function persist(record,details,status){
   if(!isOperator)return;
